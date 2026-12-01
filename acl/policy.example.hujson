@@ -1,0 +1,22 @@
+// Example Tailscale ACL: paste into Admin Console -> Access Controls
+// Adjust the subnet to match your home network.
+{
+  "tagOwners": {
+    "tag:home-gateway": ["autogroup:admin"],
+  },
+
+  "acls": [
+    // My own devices can reach the home router page, web UIs, and SSH
+    {
+      "action": "accept",
+      "src":    ["autogroup:member"],
+      "dst":    ["192.168.1.0/24:22,80,443"],
+    },
+    // My own devices can SSH to the Pi itself
+    {
+      "action": "accept",
+      "src":    ["autogroup:member"],
+      "dst":    ["tag:home-gateway:22"],
+    },
+  ],
+}
